@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'https://e-commercentiproject.vercel.app/',
+  apiUrl: 'https://e-commercentiproject.vercel.app',
 };
