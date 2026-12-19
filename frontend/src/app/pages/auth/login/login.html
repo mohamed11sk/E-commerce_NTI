@@ -1,0 +1,60 @@
+<div class="auth-page">
+  <div class="auth-heading">
+    <h1>Login Form</h1>
+  </div>
+
+  <form novalidate (submit)="onSubmitForm($event)">
+    <div class="mb-3">
+      <label for="login-email" class="form-label">Email</label>
+      <input
+        id="login-email"
+        class="form-control"
+        type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        [formField]="loginForm.email"
+        [class.is-invalid]="
+          loginForm.email().invalid() && (loginForm.email().touched() || loginForm.email().dirty())
+        "
+      />
+      @if (loginForm.email().invalid() && (loginForm.email().touched() || loginForm.email().dirty())) {
+        <small class="invalid-feedback d-block">{{ loginForm.email().errors()[0].message }}</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="login-password" class="form-label">Password</label>
+      <input
+        id="login-password"
+        class="form-control"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        [formField]="loginForm.password"
+        [class.is-invalid]="
+          loginForm.password().invalid() &&
+          (loginForm.password().touched() || loginForm.password().dirty())
+        "
+      />
+      @if (
+        loginForm.password().invalid() &&
+        (loginForm.password().touched() || loginForm.password().dirty())
+      ) {
+        <small class="invalid-feedback d-block">
+          {{ loginForm.password().errors()[0].message }}
+        </small>
+      }
+    </div>
+
+    <button class="btn btn-primary auth-submit" type="submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Signing in...' : 'Login' }}
+    </button>
+  </form>
+
+  <p class="auth-switch">
+    Forgot password? <a routerLink="/auth/forgetpassword">Reset password</a>
+  </p>
+  <p class="auth-switch">
+    Don't have an account? <a routerLink="/auth/signup">Create an account</a>
+  </p>
+</div>

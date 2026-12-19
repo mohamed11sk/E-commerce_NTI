@@ -1,0 +1,130 @@
+[
+  {
+    "_id": { "$oid": "676200000000000000000001" },
+    "name": "Orbit 11-Inch Tablet",
+    "price": 14999,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/orbit-tablet"
+    },
+    "category": "electronic",
+    "describtion": "Portable tablet with a bright screen for reading, video calls, browsing, and everyday tasks.",
+    "slug": "orbit-11-inch-tablet",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:00:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000002" },
+    "name": "Mechanical Keyboard 84",
+    "price": 2799,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/mechanical-keyboard-84"
+    },
+    "category": "electronic",
+    "describtion": "Compact mechanical keyboard with responsive keys for comfortable work, study, and gaming.",
+    "slug": "mechanical-keyboard-84",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:05:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:05:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000003" },
+    "name": "Trail Explorer Backpack",
+    "price": 2199,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/trail-explorer-backpack"
+    },
+    "category": "clothes",
+    "describtion": "Versatile backpack with organized storage and padded straps for commuting or weekend trips.",
+    "slug": "trail-explorer-backpack",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:10:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:10:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000004" },
+    "name": "Classic Street Cap",
+    "price": 549,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/classic-street-cap"
+    },
+    "category": "clothes",
+    "describtion": "Adjustable everyday cap with a clean design that pairs easily with casual outfits.",
+    "slug": "classic-street-cap",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:15:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:15:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000005" },
+    "name": "Flex Training Joggers",
+    "price": 1399,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/flex-training-joggers"
+    },
+    "category": "clothes",
+    "describtion": "Lightweight joggers with a flexible fit for workouts, warmups, and relaxed weekends.",
+    "slug": "flex-training-joggers",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:20:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:20:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000006" },
+    "name": "Balance Yoga Mat",
+    "price": 899,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/balance-yoga-mat"
+    },
+    "category": "Sports",
+    "describtion": "Supportive non-slip yoga mat designed for stretching, balance practice, and home workouts.",
+    "slug": "balance-yoga-mat",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:25:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:25:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000007" },
+    "name": "Speed Jump Rope",
+    "price": 399,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/speed-jump-rope"
+    },
+    "category": "Sports",
+    "describtion": "Adjustable lightweight jump rope for cardio sessions, warmups, and travel-friendly exercise.",
+    "slug": "speed-jump-rope",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:30:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:30:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676200000000000000000008" },
+    "name": "Falcon Football",
+    "price": 1099,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/falcon-football"
+    },
+    "category": "Sports",
+    "describtion": "Durable football with a textured surface for training sessions and weekend matches.",
+    "slug": "falcon-football",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-18T10:35:00.000Z" },
+    "createdAt": { "$date": "2026-12-18T10:35:00.000Z" }
+  }
+]

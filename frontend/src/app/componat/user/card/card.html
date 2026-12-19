@@ -1,0 +1,48 @@
+@if (product(); as item) {
+  <article class="card w-100 h-100 border-0 shadow-sm">
+    <div class="ratio ratio-4x3 bg-body-secondary">
+      @if (item.image?.url) {
+        <img
+          [src]="item.image.url"
+          class="object-fit-cover rounded-top"
+          [alt]="item.name"
+          loading="lazy"
+        />
+      } @else {
+        <div
+          class="d-flex align-items-center justify-content-center text-secondary"
+          role="img"
+          aria-label="No image available"
+        >
+          No image
+        </div>
+      }
+    </div>
+    <div class="card-body d-flex flex-column p-3 p-md-4">
+      <span
+        class="badge rounded-pill bg-primary-subtle text-primary-emphasis align-self-start mb-3"
+      >
+        {{ item.category }}
+      </span>
+      <h2 class="h5 card-title fw-semibold">{{ item.name }}</h2>
+      <p class="card-text product-description text-secondary mb-4">
+        {{ item.describtion }}
+      </p>
+
+      <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-auto">
+        <span class="small text-secondary">Price</span>
+        <span class="fs-5 fw-bold text-primary">
+          {{ item.price | currency: 'EGP' : 'code' : '1.0-2' }}
+        </span>
+      </div>
+      <!-- <a
+        [routerLink]="['/products', item._id]"
+        class="btn btn-primary w-100 mt-3"
+      >
+        Show more
+      </a>  -->
+
+      <ng-content select="button"></ng-content>
+    </div>
+  </article>
+}

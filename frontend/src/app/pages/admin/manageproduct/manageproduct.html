@@ -1,0 +1,125 @@
+<main class="manage-products container-fluid px-0 py-2 py-md-3">
+  <header
+    class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 rounded-4 p-3 p-md-4 mb-4"
+  >
+    <div class="d-flex align-items-center gap-3">
+      <span class="page-icon d-flex align-items-center justify-content-center rounded-3 fw-bold"
+        >P</span
+      >
+      <div>
+        <p class="text-primary small fw-semibold text-uppercase mb-1">Admin / Catalog</p>
+        <h1 class="h3 fw-bold text-dark mb-1">Product management</h1>
+        <p class="text-secondary mb-0">Review and manage products in your store.</p>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <span class="product-count badge rounded-pill px-3 py-2">
+        {{ product.product.value()?.data?.length ?? 0 }} products
+      </span>
+
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        (click)="product.product.reload()"
+        [disabled]="product.product.isLoading()"
+      >
+        <span class="refresh-icon me-2" aria-hidden="true">↻</span>
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <section class="catalog-panel rounded-4 border bg-white p-3 p-md-4 shadow-sm">
+    <!-- Catalog Header -->
+    <div
+      class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4"
+    >
+      <div>
+        <h2 class="h5 fw-bold text-dark mb-1">Your catalog</h2>
+        <p class="small text-secondary mb-0">All products currently available in the store.</p>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        @if (!product.product.isLoading() && !product.product.error()) {
+          <span class="small text-secondary">
+            {{ product.product.value()?.result ?? 0 }} items
+          </span>
+        }
+
+        <button (click)="openAdd()" type="button" class="btn btn-primary flex-shrink-0">
+          <span class="me-2">+</span>
+          Add Product
+        </button>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    @if (product.product.error(); as error) {
+      <div
+        class="alert alert-danger d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-0"
+        role="alert"
+      >
+        <div>
+          <h3 class="h6 alert-heading mb-1">Unable to load products</h3>
+          <p class="small mb-0">{{ error.message }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-danger flex-shrink-0"
+          (click)="product.product.reload()"
+        >
+          Try again
+        </button>
+      </div>
+    } @else if (product.product.isLoading()) {
+      <!-- Loading State -->
+      <div class="row g-3">
+        @for (item of [1, 2]; track item) {
+          <div class="col-12 col-xxl-6">
+            <div class="loading-card card border-0 shadow-sm">
+              <div class="row g-0 h-100">
+                <div class="col-md-4 loading-image placeholder-glow">
+                  <span class="placeholder h-100 w-100 rounded-start"></span>
+                </div>
+
+                <div class="col-md-8 p-3 placeholder-glow">
+                  <span class="placeholder col-5 mb-3"></span>
+                  <span class="placeholder col-9 mb-2"></span>
+                  <span class="placeholder col-7 mb-4"></span>
+                  <span class="placeholder col-4"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- Products -->
+      <div class="row g-3">
+        @for (p of product.product.value()?.data ?? []; track p._id) {
+          <div class="col-12 col-xxl-6">
+            <app-admin-card [data]="p"></app-admin-card>
+          </div>
+        } @empty {
+          <!-- Empty State -->
+          <div class="col-12">
+            <div class="empty-state text-center rounded-4 px-3 py-5">
+              <span
+                class="empty-icon d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                >P</span
+              >
+
+              <h3 class="h5 fw-bold text-dark">No products yet</h3>
+
+              <p class="text-secondary mb-0">
+                Products will appear here once they are added to your catalog.
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</main>

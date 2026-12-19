@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.manage-products {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  color: #172033;
+}
+
+.page-header {
+  border: 1px solid #e8edf4;
+  background:
+    radial-gradient(ellipse at top right, rgba(13, 110, 253, 0.08), transparent 42%),
+    #fff;
+}
+
+.page-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(145deg, #0d6efd, #635bff);
+  color: #fff;
+  font-size: 1.2rem;
+  box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.2);
+}
+
+.product-count {
+  background: #eaf2ff;
+  color: #1769d2;
+  white-space: nowrap;
+}
+
+.catalog-panel {
+  border-color: #e8edf4 !important;
+}
+
+.refresh-icon {
+  display: inline-block;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.loading-card {
+  min-height: 210px;
+  overflow: hidden;
+}
+
+.loading-image {
+  min-height: 210px;
+}
+
+.empty-state {
+  background: #f7f9fc;
+}
+
+.empty-icon {
+  width: 52px;
+  height: 52px;
+  background: #eaf2ff;
+  color: #1769d2;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+  .page-header > .d-flex:last-child {
+    justify-content: space-between;
+  }
+
+  .loading-image {
+    min-height: 150px;
+  }
+}

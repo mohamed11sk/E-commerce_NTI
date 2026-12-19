@@ -1,0 +1,18 @@
+<div class="search-control">
+  <label for="product-search" class="search-label">Search products</label>
+  <div class="search-field">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+      <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+    <input
+      id="product-search"
+      type="search"
+      class="search-input"
+      placeholder="Name or description"
+      autocomplete="off"
+      [ngModel]="productservices.search()"
+      (ngModelChange)="productservices.search.set($event) ; productservices.page.set(1)"
+    />
+  </div>
+</div>

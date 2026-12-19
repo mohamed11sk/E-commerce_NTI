@@ -1,0 +1,146 @@
+.category-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid rgba(31, 74, 124, 0.1);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(52, 120, 209, 0.1), transparent 38%),
+    linear-gradient(120deg, #fff 0%, #f8fbff 100%);
+  box-shadow: 0 0.75rem 2rem rgba(19, 44, 75, 0.07);
+}
+
+.filter-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.filter-icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(49, 111, 190, 0.12);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #edf5ff, #dceaff);
+  color: #2764a8;
+}
+
+.filter-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.filter-eyebrow {
+  color: #3974b8;
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.filter-title {
+  color: #172b43;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.filter-description {
+  color: #718096;
+  font-size: 0.875rem;
+}
+
+.category-control {
+  width: min(100%, 17rem);
+  flex: 0 0 auto;
+}
+
+.category-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #52657b;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.category-select {
+  width: 100%;
+  min-height: 3rem;
+  appearance: none;
+  padding: 0.7rem 2.8rem 0.7rem 0.95rem;
+  border: 1px solid #dce5ef;
+  border-radius: 0.8rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #243b53;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.category-select:hover {
+  border-color: #9db9d8;
+}
+
+.category-select:focus-visible {
+  border-color: #3478c8;
+  background: #fff;
+  box-shadow: 0 0 0 0.22rem rgba(52, 120, 200, 0.14);
+}
+
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.95rem;
+  width: 1rem;
+  height: 1rem;
+  color: #6b8198;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 575.98px) {
+  .category-filter {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.15rem;
+    border-radius: 1rem;
+  }
+
+  .filter-intro {
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .filter-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.85rem;
+  }
+
+  .filter-title {
+    font-size: 1.05rem;
+  }
+
+  .filter-description {
+    font-size: 0.8rem;
+  }
+
+  .category-control {
+    width: 100%;
+  }
+}

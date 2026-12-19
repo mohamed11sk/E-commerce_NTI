@@ -1,0 +1,87 @@
+
+<div class="sidebar-wrap min-vh-100 p-3 p-md-4"  dir="ltr">
+  <aside class="admin-sidebar d-flex flex-column rounded-4 border bg-white p-3 p-md-4 shadow-sm">
+
+    <!-- Brand -->
+    <a
+      class="brand d-flex align-items-center gap-3 text-decoration-none mb-4"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span class="brand-mark d-flex align-items-center justify-content-center rounded-3">A</span>
+      <span>
+        <span class="d-block fw-bold text-dark">Angler</span>
+        <span class="brand-caption small">Store Admin Panel</span>
+      </span>
+    </a>
+
+    <!-- Navigation -->
+    <div class="section-label small fw-semibold text-uppercase mb-2">
+      Main Menu
+    </div>
+
+    <nav class="nav nav-pills flex-column gap-2" aria-label="Main Navigation">
+
+      <!-- Dashboard -->
+      <a
+        class="nav-link sidebar-link d-flex align-items-center gap-3 rounded-3"
+        routerLink="dashboard"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon d-flex align-items-center justify-content-center rounded-3">01</span>
+        <span>
+          <span class="d-block fw-semibold">Dashboard</span>
+          <span class="link-caption small">Store overview</span>
+        </span>
+      </a>
+
+      <!-- Manage Users -->
+      <a
+        class="nav-link sidebar-link d-flex align-items-center gap-3 rounded-3"
+        routerLink="manage-users"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon d-flex align-items-center justify-content-center rounded-3">02</span>
+        <span>
+          <span class="d-block fw-semibold">Manage Users</span>
+          <span class="link-caption small">View user accounts</span>
+        </span>
+      </a>
+
+      <!-- Manage Products -->
+      <a
+        class="nav-link sidebar-link d-flex align-items-center gap-3 rounded-3"
+        routerLink="mange-product"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon d-flex align-items-center justify-content-center rounded-3">03</span>
+        <span>
+          <span class="d-block fw-semibold">Manage Products</span>
+          <span class="link-caption small">Add and edit products</span>
+        </span>
+      </a>
+
+    </nav>
+
+    <!-- Bottom Section -->
+    <div class="mt-auto pt-4">
+
+      <div class="help-card rounded-3 p-3">
+        <div class="fw-semibold mb-1">Need Help?</div>
+        <p class="small mb-0">
+          Managing your store is easier from one place.
+        </p>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 mt-4 px-1">
+        <span class="profile-mark d-flex align-items-center justify-content-center rounded-circle">A</span>
+        <span>
+          <span class="d-block small fw-semibold text-dark">Store Admin</span>
+          <span class="profile-caption small">Administrator</span>
+        </span>
+      </div>
+
+    </div>
+  </aside>
+</div>

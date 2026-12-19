@@ -1,0 +1,21 @@
+
+  <div class="category-control">
+    <label for="category" class="category-label">Shop by category</label>
+    <div class="select-wrap">
+      <select
+        id="category"
+        class="category-select"
+        [ngModel]="productservices.category()"
+        (ngModelChange)="productservices.category.set($event) ; productservices.page.set
+        (1)" ;
+      >
+        <option value="">All categories</option>
+        <option value="Sports">Sports</option>
+        <option value="clothes">Clothing</option>
+        <option value="electronic">Electronics</option>
+      </select>
+      <svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </svg>
+    </div>
+  </div>

@@ -1,0 +1,79 @@
+<div class="auth-page">
+  <div class="auth-heading">
+    <h1>Signup Form</h1>
+  </div>
+
+  <form novalidate (submit)="onSubmitForm($event)">
+    <div class="mb-3">
+      <label for="signup-name" class="form-label">Name</label>
+      <input
+        id="signup-name"
+        class="form-control"
+        type="text"
+        placeholder="Enter your name"
+        autocomplete="name"
+        [formField]="signupForm.name"
+        [class.is-invalid]="
+          signupForm.name().invalid() && (signupForm.name().touched() || signupForm.name().dirty())
+        "
+      />
+      @if (signupForm.name().invalid() && (signupForm.name().touched() || signupForm.name().dirty())) {
+        <small class="invalid-feedback d-block">{{ signupForm.name().errors()[0].message }}</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="signup-email" class="form-label">Email</label>
+      <input
+        id="signup-email"
+        class="form-control"
+        type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        [formField]="signupForm.email"
+        [class.is-invalid]="
+          signupForm.email().invalid() &&
+          (signupForm.email().touched() || signupForm.email().dirty())
+        "
+      />
+      @if (
+        signupForm.email().invalid() &&
+        (signupForm.email().touched() || signupForm.email().dirty())
+      ) {
+        <small class="invalid-feedback d-block">{{ signupForm.email().errors()[0].message }}</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="signup-password" class="form-label">Password</label>
+      <input
+        id="signup-password"
+        class="form-control"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="new-password"
+        [formField]="signupForm.password"
+        [class.is-invalid]="
+          signupForm.password().invalid() &&
+          (signupForm.password().touched() || signupForm.password().dirty())
+        "
+      />
+      @if (
+        signupForm.password().invalid() &&
+        (signupForm.password().touched() || signupForm.password().dirty())
+      ) {
+        <small class="invalid-feedback d-block">
+          {{ signupForm.password().errors()[0].message }}
+        </small>
+      }
+    </div>
+
+    <button class="btn btn-primary auth-submit" type="submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Creating account...' : 'Signup' }}
+    </button>
+  </form>
+
+  <p class="auth-switch">
+    Are you already have account? <a routerLink="/auth/login">Login</a>
+  </p>
+</div>

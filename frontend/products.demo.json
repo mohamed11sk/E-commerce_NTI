@@ -1,0 +1,130 @@
+[
+  {
+    "_id": { "$oid": "676100000000000000000001" },
+    "name": "Nova X Smartphone",
+    "price": 21999,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/nova-x-smartphone"
+    },
+    "category": "electronic",
+    "describtion": "Fast smartphone with a vivid display, sharp camera, and long-lasting battery for everyday use.",
+    "slug": "nova-x-smartphone",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:00:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000002" },
+    "name": "Studio Wireless Headphones",
+    "price": 4299,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/studio-wireless-headphones"
+    },
+    "category": "electronic",
+    "describtion": "Comfortable wireless headphones with rich sound, soft ear cushions, and a foldable design.",
+    "slug": "studio-wireless-headphones",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:05:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:05:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000003" },
+    "name": "Active Fit Smartwatch",
+    "price": 5899,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/active-fit-smartwatch"
+    },
+    "category": "electronic",
+    "describtion": "Track daily activity and receive useful notifications with this lightweight smartwatch.",
+    "slug": "active-fit-smartwatch",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:10:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:10:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000004" },
+    "name": "Everyday Cotton Hoodie",
+    "price": 1899,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/everyday-cotton-hoodie"
+    },
+    "category": "clothes",
+    "describtion": "Soft cotton hoodie with a relaxed fit, perfect for casual outfits and cooler days.",
+    "slug": "everyday-cotton-hoodie",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:15:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:15:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000005" },
+    "name": "Performance Training Shirt",
+    "price": 999,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/performance-training-shirt"
+    },
+    "category": "clothes",
+    "describtion": "Breathable training shirt made for comfortable movement during exercise and daily wear.",
+    "slug": "performance-training-shirt",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:20:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:20:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000006" },
+    "name": "Stride Running Shoes",
+    "price": 3499,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/stride-running-shoes"
+    },
+    "category": "Sports",
+    "describtion": "Lightweight running shoes with cushioned support for training, walking, and daily runs.",
+    "slug": "stride-running-shoes",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:25:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:25:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000007" },
+    "name": "Pro Grip Basketball",
+    "price": 799,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/pro-grip-basketball"
+    },
+    "category": "Sports",
+    "describtion": "Durable basketball with a textured grip for practice and friendly games indoors or outside.",
+    "slug": "pro-grip-basketball",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:30:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:30:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "676100000000000000000008" },
+    "name": "Home Strength Dumbbell Set",
+    "price": 2499,
+    "image": {
+      "url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85",
+      "public_id": "demo/home-strength-dumbbell-set"
+    },
+    "category": "Sports",
+    "describtion": "Compact strength-training dumbbell set for building a convenient home workout routine.",
+    "slug": "home-strength-dumbbell-set",
+    "isdeleted": false,
+    "deleteAt": null,
+    "updatedAt": { "$date": "2026-12-10T10:35:00.000Z" },
+    "createdAt": { "$date": "2026-12-10T10:35:00.000Z" }
+  }
+]

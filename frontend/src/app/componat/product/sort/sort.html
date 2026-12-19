@@ -1,0 +1,20 @@
+<div class="sort-control">
+  <label for="sort" class="sort-label">Sort products</label>
+  <div class="select-wrap">
+    <select
+      id="sort"
+      class="sort-select"
+      [ngModel]="productservices.sort()"
+      (ngModelChange)="productservices.sort.set($event) ; productservices.page.set(1)"
+    >
+      <option value="">Recommended</option>
+      <option value="name">Name: A to Z</option>
+      <option value="-name">Name: Z to A</option>
+      <option value="price">Price: low to high</option>
+      <option value="-price">Price: high to low</option>
+    </select>
+    <svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+  </div>
+</div>

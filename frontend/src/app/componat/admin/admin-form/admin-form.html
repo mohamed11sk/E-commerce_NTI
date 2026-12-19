@@ -1,0 +1,137 @@
+<form id="admin-product-form" novalidate (submit)="OnSubmitForm($event)">
+  <!-- Name -->
+  <div class="mb-3">
+    <label for="product-name" class="form-label">Name</label>
+
+    <input
+      id="product-name"
+      type="text"
+      class="form-control"
+      placeholder="Enter name..."
+      [formField]="productForm.name"
+      [class.is-invalid]="
+        productForm.name().invalid() && (productForm.name().touched() || productForm.name().dirty())
+      "
+    />
+    @if (
+      productForm.name().invalid() && (productForm.name().touched() || productForm.name().dirty())
+    ) {
+      <small class="invalid-feedback d-block">
+        {{ productForm.name().errors()[0].message }}
+      </small>
+    }
+  </div>
+
+  <!-- Price -->
+  <div class="mb-3">
+    <label for="product-price" class="form-label">Price</label>
+
+    <input
+      id="product-price"
+      type="number"
+      class="form-control"
+      placeholder="Enter product price"
+      [formField]="productForm.price"
+      [class.is-invalid]="
+        productForm.price().invalid() &&
+        (productForm.price().touched() || productForm.price().dirty())
+      "
+    />
+
+    @if (
+      productForm.price().invalid() &&
+      (productForm.price().touched() || productForm.price().dirty())
+    ) {
+      <small class="invalid-feedback d-block">
+        {{ productForm.price().errors()[0].message }}
+      </small>
+    }
+  </div>
+
+  <!-- Category -->
+  <div class="mb-3">
+    <label for="product-category" class="form-label">Category</label>
+
+    <select
+      id="product-category"
+      class="form-select"
+      [formField]="productForm.category"
+      [class.is-invalid]="
+        productForm.category().invalid() &&
+        (productForm.category().touched() || productForm.category().dirty())
+      "
+    >
+      <option value="">Select category</option>
+      <option value="Sports">Sports</option>
+      <option value="clothes">Clothes</option>
+      <option value="electronic">Electronic</option>
+    </select>
+
+    @if (
+      productForm.category().invalid() &&
+      (productForm.category().touched() || productForm.category().dirty())
+    ) {
+      <small class="invalid-feedback d-block">
+        {{ productForm.category().errors()[0].message }}
+      </small>
+    }
+  </div>
+
+  <!-- Description -->
+  <div class="mb-3">
+    <label for="product-description" class="form-label"> Description </label>
+
+    <textarea
+      id="product-description"
+      rows="4"
+      class="form-control"
+      placeholder="Enter product description"
+      [formField]="productForm.describtion"
+      [class.is-invalid]="
+        productForm.describtion().invalid() &&
+        (productForm.describtion().touched() || productForm.describtion().dirty())
+      "
+    ></textarea>
+
+    @if (
+      productForm.describtion().invalid() &&
+      (productForm.describtion().touched() || productForm.describtion().dirty())
+    ) {
+      <small class="invalid-feedback d-block">
+        {{ productForm.describtion().errors()[0].message }}
+      </small>
+    }
+  </div>
+
+  <!-- Product Image -->
+  <div class="mb-3">
+    <label for="product-image" class="form-label"> Product image </label>
+
+    <input
+      id="product-image"
+      type="file"
+      accept="image/*"
+      class="form-control"
+      aria-describedby="product-image-error"
+      (change)="submitproduct($event)"
+      [class.is-invalid]="!!imageErorr()"
+    />
+
+    @if (imageErorr()) {
+      <small id="product-image-error" class="invalid-feedback d-block">
+        {{ imageErorr() }}
+      </small>
+    }
+
+    @if (imagePreviwe(); as imageUrl) {
+      <div class="mt-3">
+        <p class="form-label mb-2">Image preview</p>
+        <img
+          [src]="imageUrl"
+          class="image-preview img-thumbnail"
+          alt="Selected product preview"
+        />
+      </div>
+    }
+  </div>
+</form>

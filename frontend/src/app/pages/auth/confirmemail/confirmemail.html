@@ -1,0 +1,56 @@
+<div class="auth-page">
+  <div class="auth-heading">
+    <h1>Confirm Email</h1>
+  </div>
+
+  @if (email) {
+    <p class="text-secondary small mb-3">
+      Enter the code sent to <strong>{{ email }}</strong>.
+    </p>
+
+    <form novalidate (submit)="onSubmitForm($event)">
+      <div class="mb-4">
+        <label for="verification-code" class="form-label">Verification code</label>
+        <input
+          id="verification-code"
+          class="form-control verification-code"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          placeholder="Enter your code"
+          [formField]="confirmationForm.confimOTP"
+          [class.is-invalid]="
+            confirmationForm.confimOTP().invalid() &&
+            (confirmationForm.confimOTP().touched() || confirmationForm.confimOTP().dirty())
+          "
+          aria-describedby="verification-help"
+        />
+        @if (
+          confirmationForm.confimOTP().invalid() &&
+          (confirmationForm.confimOTP().touched() || confirmationForm.confimOTP().dirty())
+        ) {
+          <small class="invalid-feedback d-block">
+            {{ confirmationForm.confimOTP().errors()[0].message }}
+          </small>
+        } @else {
+          <div id="verification-help" class="form-text">
+            Check your inbox, including your spam folder.
+          </div>
+        }
+      </div>
+
+      <button class="btn btn-primary auth-submit" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Confirming...' : 'Confirm email' }}
+      </button>
+    </form>
+  } @else {
+    <div class="alert alert-warning" role="alert">
+      No signup email was found. Please create your account first.
+      <a routerLink="/auth/signup">Sign up</a>
+    </div>
+  }
+
+  <p class="auth-switch">
+    Wrong email? <a routerLink="/auth/signup">Signup again</a>
+  </p>
+</div>

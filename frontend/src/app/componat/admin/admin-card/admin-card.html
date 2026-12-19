@@ -1,0 +1,35 @@
+@if (data(); as item) {
+  <div class="card mb-3" style="max-width: 540px">
+    <div class="row g-0">
+      <div class="col-md-4">
+        @if (item.image?.url) {
+          <img [src]="item.image.url" class="img-fluid rounded-start" alt="{{ item.name }}" />
+        } @else {
+          <div
+            class="h-100 d-flex align-items-center justify-content-center bg-body-secondary text-secondary rounded-start"
+            role="img"
+            aria-label="No image available"
+          >
+            No image
+          </div>
+        }
+      </div>
+
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">{{ item.name }}</h5>
+
+          <p class="card-text">
+            {{ item.describtion }}
+          </p>
+
+          <button type="button" class="btn btn-primary me-2">See more</button>
+
+          <button type="button" (click)="openEdit(item._id)" class="btn btn-secondary me-2">Edit</button>
+
+          <button type="button" (click)="openDelete(item._id)" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

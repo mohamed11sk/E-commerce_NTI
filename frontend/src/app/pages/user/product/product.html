@@ -1,0 +1,59 @@
+<main class="container py-4 py-md-5">
+  <header class="mb-4">
+    <h1 class="h2 fw-bold mb-1">Products</h1>
+    <p class="text-secondary mb-0">Browse our products</p>
+  </header>
+
+  <div class="row g-3 align-items-end mb-4">
+    <div class="col-12 col-md-4">
+      <app-category></app-category>
+    </div>
+    <div class="col-12 col-md-4">
+      <app-sort></app-sort>
+    </div>
+    <div class="col-12 col-md-4">
+      <app-search></app-search>
+    </div>
+  </div>
+
+  @if (product.product.error(); as error) {
+    <div class="alert alert-danger" role="alert">
+      <h2 class="h5 alert-heading">Unable to load products</h2>
+      <p class="mb-0">{{ error.message }}</p>
+    </div>
+  } @else if (product.product.isLoading()) {
+    <div class="row g-3 g-md-4">
+      @for (p of [1, 2, 3, 4]; track p) {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+          <app-placeholder></app-placeholder>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="row g-3 g-md-4">
+      @for (p of product.product.value()?.data; track p._id) {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+          <app-card [product]="p">
+            <button
+              class="btn btn-primary w-100 mt-3"
+              (click)="router.navigateByUrl('/products/' + p._id)"
+            >
+              Show more
+            </button>
+          </app-card>
+        </div>
+      } @empty {
+        <div class="col-12">
+          <p class="text-secondary text-center py-5 mb-0">No products found.</p>
+        </div>
+      }
+      <div style="display: flex; align-items: center; justify-content: center;">
+         <app-pagination
+        [collectionSize]="product.product.value()?.productLength ?? 0"
+      ></app-pagination>
+      </div>
+     
+      
+    </div>
+  }
+</main>

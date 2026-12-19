@@ -1,0 +1,190 @@
+<main class="home-page">
+  <section class="home-hero">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="hero-kicker"><span></span> ANGLER — MADE FOR THE WATER</p>
+          <h1>Get out there.<br /><span>Make it count.</span></h1>
+          <p class="hero-copy">
+            Find dependable fishing gear for early mornings, long casts, and the stories you bring
+            home.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-light btn-lg hero-button" routerLink="/products">
+              Explore the gear <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline-light btn-lg hero-button-secondary" routerLink="/about">
+              Our story
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <div><strong>01</strong><span>Ready for every trip</span></div>
+            <div><strong>02</strong><span>Picked for anglers</span></div>
+            <div><strong>03</strong><span>Made to keep going</span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div>
+            <div class="art-ring art-ring-one"></div>
+            <div class="art-ring art-ring-two"></div>
+            <svg class="art-fish" viewBox="0 0 280 150" fill="none">
+              <path
+                d="M37 76c28-38 78-52 126-34 20 7 37 19 51 34-14 16-31 28-51 35-48 18-98 4-126-35Z"
+                fill="currentColor"
+              />
+              <path d="m37 76-31-31v62l31-31Z" fill="currentColor" />
+              <path d="m113 49 23-32 19 38M113 103l23 32 19-38" fill="currentColor" />
+              <circle cx="181" cy="68" r="5" fill="#102b2b" />
+              <path d="M213 76h22" stroke="#102b2b" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="art-caption">
+              <span>THE NEXT CAST</span>
+              <strong>Starts here.</strong>
+            </div>
+            <div class="art-watermark">ANGLER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-products">
+    <div class="container py-5 py-lg-6">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">THE ANGLER PICKS</p>
+          <h2>Gear worth taking along.</h2>
+        </div>
+        <a class="text-link" routerLink="/products">
+          View all gear <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      @if (products.product.error(); as error) {
+        <div class="products-message" role="alert">
+          <div>
+            <strong>We couldn't load the gear just now.</strong>
+            <p>{{ error.message }}</p>
+          </div>
+          <button class="btn btn-outline-success" type="button" (click)="products.product.reload()">
+            Try again
+          </button>
+        </div>
+      } @else if (products.product.isLoading()) {
+        <div class="row g-3 g-lg-4">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="col-sm-6 col-lg-3"><app-placeholder></app-placeholder></div>
+          }
+        </div>
+      } @else if (featuredProducts().length > 0) {
+        <div class="row g-3 g-lg-4">
+          @for (item of featuredProducts(); track item._id) {
+            <div class="col-sm-6 col-lg-3">
+              <app-card class="featured-product-card" [product]="item">
+                <button
+                  class="btn btn-primary w-100 mt-3 home-product-action"
+                  type="button"
+                  [routerLink]="['/products', item._id]"
+                >
+                  View details <span aria-hidden="true">→</span>
+                </button>
+              </app-card>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="products-message">
+          <div>
+            <strong>New gear is on the way.</strong>
+            <p>There are no products to show right now. Check back soon.</p>
+          </div>
+          <a class="btn btn-outline-success" routerLink="/products">Browse the shop</a>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="home-categories container py-5 py-lg-6">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">FIND YOUR SETUP</p>
+        <h2>Make room for a better day.</h2>
+      </div>
+      <a class="text-link" routerLink="/products">Shop all products <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="row g-3 g-lg-4">
+      <div class="col-md-4">
+        <a class="category-card category-rods" routerLink="/products">
+          <span class="category-number">01 / ESSENTIALS</span>
+          <span class="category-symbol" aria-hidden="true">↗</span>
+          <span class="category-title">Rods &amp; reels</span>
+          <span class="category-link">Find your next setup <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="category-card category-tackle" routerLink="/products">
+          <span class="category-number">02 / TACKLE</span>
+          <span class="category-symbol" aria-hidden="true">⌁</span>
+          <span class="category-title">Lures &amp; tackle</span>
+          <span class="category-link">Be ready for the bite <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="category-card category-outdoors" routerLink="/products">
+          <span class="category-number">03 / OUTDOORS</span>
+          <span class="category-symbol" aria-hidden="true">✳</span>
+          <span class="category-title">On the water</span>
+          <span class="category-link">Pack for the day <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-promise">
+    <div class="container py-5 py-lg-6">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <p class="section-kicker">WHY ANGLER</p>
+          <h2>Good gear gets you closer to what matters.</h2>
+        </div>
+        <div class="col-lg-7">
+          <div class="promise-list">
+            <article>
+              <span>01</span>
+              <div>
+                <h3>Chosen with purpose</h3>
+                <p>Practical essentials to help you spend less time guessing and more time fishing.</p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h3>For every kind of angler</h3>
+                <p>Whether it is your first cast or your favorite weekend ritual, start here.</p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <h3>More time outside</h3>
+                <p>Simple, reliable gear for making the most of every day on the water.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta container py-5 py-lg-6">
+    <div class="cta-panel">
+      <p class="section-kicker">YOUR NEXT ADVENTURE IS WAITING</p>
+      <h2>Meet us by the water.</h2>
+      <p>Find the gear that gets you out the door and ready for the next cast.</p>
+      <a class="btn btn-dark btn-lg" routerLink="/products">Browse products <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,246 @@
+:host {
+  display: block;
+  color: #172d2c;
+}
+
+.about-page {
+  --angler-ink: #172d2c;
+  --angler-green: #1d655b;
+  --angler-muted: #647573;
+}
+
+.about-hero {
+  overflow: hidden;
+  padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  color: #f7f8f2;
+  background:
+    radial-gradient(ellipse at 83% 18%, rgba(108, 169, 142, 0.24), transparent 30%),
+    linear-gradient(118deg, #102b2b 0%, #17443e 60%, #28665a 100%);
+}
+
+.about-hero .container {
+  padding-bottom: 0 !important;
+}
+
+.about-hero .section-kicker {
+  color: #a9d2b2;
+}
+
+.about-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+
+.about-hero h1 span {
+  color: #b6d89c;
+}
+
+.about-hero .row > div:last-child p {
+  max-width: 390px;
+  margin: 0 0 0.25rem;
+  color: rgba(247, 248, 242, 0.75);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.about-hero-art {
+  position: relative;
+  height: clamp(220px, 30vw, 360px);
+  margin-top: clamp(3rem, 7vw, 6rem);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, transparent 0 39%, rgba(175, 206, 166, 0.4) 39.2%, transparent 40%),
+    linear-gradient(180deg, #799a83 0%, #407568 44%, #174943 100%);
+}
+
+.sun {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: clamp(4.5rem, 10vw, 8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e4d99e;
+  box-shadow: 0 0 5rem rgba(228, 217, 158, 0.42);
+  transform: translateX(-50%);
+}
+
+.horizon {
+  position: absolute;
+  top: 48%;
+  right: -10%;
+  left: -10%;
+  height: 40%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(74, 126, 111, 0.75), #174943);
+}
+
+.water-line {
+  position: absolute;
+  z-index: 1;
+  left: -5%;
+  width: 110%;
+  height: 1px;
+  background: rgba(228, 239, 211, 0.45);
+}
+
+.water-line-one {
+  top: 62%;
+}
+
+.water-line-two {
+  top: 72%;
+  left: 12%;
+  width: 78%;
+}
+
+.water-line-three {
+  top: 84%;
+  left: 25%;
+  width: 60%;
+}
+
+.hero-art-label {
+  position: absolute;
+  z-index: 2;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.about-story,
+.about-values,
+.about-cta {
+  padding-top: clamp(3.5rem, 7vw, 6rem) !important;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem) !important;
+}
+
+.section-kicker {
+  margin-bottom: 0.75rem;
+  color: var(--angler-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.about-story h2,
+.values-heading h2,
+.about-cta h2 {
+  max-width: 430px;
+  margin: 0;
+  color: var(--angler-ink);
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+
+.story-copy {
+  max-width: 740px;
+  margin-left: auto;
+  color: var(--angler-muted);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.story-copy p {
+  margin-bottom: 1rem;
+}
+
+.story-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.story-copy .story-lead {
+  color: var(--angler-ink);
+  font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
+}
+
+.about-values {
+  background: #f2f5ef;
+}
+
+.values-heading {
+  margin-bottom: 2rem;
+}
+
+.value-card {
+  height: 100%;
+  min-height: 230px;
+  padding: 1.6rem;
+  border: 1px solid #dce5dc;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.value-number {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--angler-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.value-card h3 {
+  margin-bottom: 0.6rem;
+  color: var(--angler-ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--angler-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.about-cta {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.about-cta h2 {
+  margin-bottom: 0.7rem;
+}
+
+.about-cta > div > p:last-child {
+  max-width: 520px;
+  margin: 0;
+  color: var(--angler-muted);
+  line-height: 1.7;
+}
+
+.about-cta .btn {
+  flex: 0 0 auto;
+  border-radius: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.about-cta .btn span {
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .about-cta {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .value-card {
+    min-height: 0;
+  }
+}

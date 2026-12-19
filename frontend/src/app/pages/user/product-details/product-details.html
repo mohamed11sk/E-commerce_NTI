@@ -1,0 +1,50 @@
+<main class="container py-3 py-md-4">
+  @if (Productservices.product_details.error(); as error) {
+    <div class="alert alert-danger">
+      {{ error.message }}
+    </div>
+
+  } @else if (Productservices.product_details.isLoading()) {
+    <div class="d-flex justify-content-center">
+      <app-placeholder></app-placeholder>
+    </div>
+
+  } @else if (Productservices.product_details.value()?.data; as product) {
+    <div class="text-center mb-3">
+      <h1 class="h2 fw-bold mb-0">
+        {{ product.name }}
+      </h1>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <div class="w-100" style="max-width: 480px">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+          <div class="card-body p-3">
+            <app-card [product]="product">              
+              <button class="btn btn-primary w-100" (click)="router.navigateByUrl('/products')">
+                Back to Shop
+              </button>
+            </app-card>
+          </div>
+
+          <!-- <div class="card-footer bg-white border-0 p-3 pt-0">
+            <button
+              class="btn btn-primary w-100"
+              (click)="router.navigateByUrl('/products')"
+            >
+              Back to Shop
+            </button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+  } @else {
+    <div class="text-center py-5">
+      <h2 class="h4">Product Not Found</h2>
+      <button class="btn btn-primary" (click)="router.navigateByUrl('/products')">
+        Back to Shop
+      </button>
+    </div>
+  }
+</main>

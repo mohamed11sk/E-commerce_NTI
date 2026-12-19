@@ -1,0 +1,52 @@
+.sort-control {
+  width: min(100%, 17rem);
+}
+
+.sort-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #52657b;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.sort-select {
+  width: 100%;
+  min-height: 3rem;
+  appearance: none;
+  padding: 0.7rem 2.8rem 0.7rem 0.95rem;
+  border: 1px solid #dce5ef;
+  border-radius: 0.8rem;
+  outline: none;
+  background: #fff;
+  color: #243b53;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.sort-select:hover {
+  border-color: #9db9d8;
+}
+
+.sort-select:focus-visible {
+  border-color: #3478c8;
+  box-shadow: 0 0 0 0.22rem rgba(52, 120, 200, 0.14);
+}
+
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.95rem;
+  width: 1rem;
+  height: 1rem;
+  color: #6b8198;
+  pointer-events: none;
+  transform: translateY(-50%);
+}

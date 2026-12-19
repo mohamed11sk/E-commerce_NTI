@@ -1,0 +1,7 @@
+<ngb-pagination
+  [collectionSize]="collectionSize()"
+  [page]="productservices.page()"
+  [pageSize]="productservices.limit()"
+  (pageChange)="productservices.page.set($event)"
+  aria-label="Default pagination"
+/>

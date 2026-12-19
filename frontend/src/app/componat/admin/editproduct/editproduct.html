@@ -1,0 +1,27 @@
+<div class="modal-header">
+  <h4 class="modal-title" id="modal-title">Add Product</h4>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close button"
+    aria-describedby="modal-title"
+    (click)="modal.dismiss('Cross click')"
+  ></button>
+</div>
+<div>
+  <app-admin-form [product]="productServices.product_details.value()?.data" (submitImage)="Updateproduct($event)"></app-admin-form>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss('cancel click')">
+    Cancel
+  </button>
+  <button
+    type="submit"
+    form="admin-product-form"
+    ngbAutofocus
+    class="btn btn-primary"
+  >
+    Update product
+  </button>
+</div>
