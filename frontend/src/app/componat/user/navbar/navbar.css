@@ -2,6 +2,21 @@
   position: relative;
 }
 
+.navbar {
+  min-height: 64px;
+  border-bottom: 1px solid #e8edf4;
+  z-index: 1030;
+}
+
+.navbar-actions {
+  order: 2;
+}
+
+.navbar-toggler {
+  order: 3;
+  margin-inline-start: 0.5rem;
+}
+
 .profile-trigger {
   display: grid;
   width: 40px;
@@ -22,4 +37,51 @@
   border-radius: 0.75rem;
   background: #fff;
   box-shadow: 0 0.75rem 1.75rem rgba(23, 32, 51, 0.14);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-actions {
+    margin-inline-start: auto !important;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 0.75rem 1rem 1rem;
+    border-bottom: 1px solid #e8edf4;
+    background: #fff;
+    box-shadow: 0 0.75rem 1.25rem rgba(23, 32, 51, 0.08);
+  }
+
+  .navbar-nav {
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar {
+    min-height: 58px;
+  }
+
+  .navbar-brand {
+    max-width: 110px;
+  }
+
+  .navbar-logout,
+  .navbar-login {
+    height: 40px;
+    padding-inline: 0.55rem;
+    font-size: 0.82rem;
+  }
+
+  .profile-trigger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .profile-menu {
+    right: -70px;
+  }
 }

@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
   <div class="container-fluid">
     <a
       class="navbar-brand"
@@ -7,6 +7,51 @@
       routerLink="/"
       >Navbar</a
     >
+
+    <div class="d-flex align-items-center gap-2 ms-auto navbar-actions">
+      <div class="profile-control">
+        <button
+          class="btn btn-outline-secondary profile-trigger"
+          type="button"
+          aria-label="View profile"
+          [attr.aria-expanded]="profileOpen()"
+          [disabled]="profileLoading()"
+          (click)="openProfile()"
+        >
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+          </svg>
+        </button>
+        @if (profileOpen()) {
+          <div class="profile-menu">
+            @if (profileLoading()) {
+              <span class="text-secondary small">Loading profile...</span>
+            } @else if (profile(); as user) {
+              <strong class="d-block">{{ user.name }}</strong>
+              <span class="d-block small text-secondary">{{ user.email }}</span>
+              <span class="badge text-bg-light mt-2">{{ user.role }}</span>
+            }
+          </div>
+        }
+      </div>
+      @if (auth.isLoggedIn()) {
+        <button class="btn btn-outline-primary navbar-logout" type="button" (click)="logout()">Logout</button>
+      } @else {
+        <a class="btn btn-primary navbar-login" routerLink="/auth/login">Login</a>
+      }
+    </div>
+
     <button
       class="navbar-toggler"
       type="button"
@@ -52,49 +97,6 @@
         </li>
      
       </ul>
-      <div class="d-flex align-items-center gap-2 ms-lg-auto mt-3 mt-lg-0">
-        <div class="profile-control">
-          <button
-            class="btn btn-outline-secondary profile-trigger"
-            type="button"
-            aria-label="View profile"
-            [attr.aria-expanded]="profileOpen()"
-          [disabled]="profileLoading()"
-            (click)="openProfile()"
-          >
-            <svg
-              aria-hidden="true"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M5 21a7 7 0 0 1 14 0"></path>
-            </svg>
-          </button>
-          @if (profileOpen()) {
-            <div class="profile-menu">
-              @if (profileLoading()) {
-                <span class="text-secondary small">Loading profile...</span>
-              } @else if (profile(); as user) {
-                <strong class="d-block">{{ user.name }}</strong>
-                <span class="d-block small text-secondary">{{ user.email }}</span>
-                <span class="badge text-bg-light mt-2">{{ user.role }}</span>
-              }
-            </div>
-          }
-        </div>
-        @if (auth.isLoggedIn()) {
-          <button class="btn btn-outline-primary" type="button" (click)="logout()">Logout</button>
-        } @else {
-          <a class="btn btn-primary" routerLink="/auth/login">Login</a>
-        }
-      </div>
     </div>
   </div>
 </nav>

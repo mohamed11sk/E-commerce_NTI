@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+
+html {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .container,
+  .container-fluid {
+    --bs-gutter-x: 0.75rem;
+  }
+
+  h1 {
+    font-size: calc(1.35rem + 0.5vw);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}

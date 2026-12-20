@@ -66,6 +66,10 @@
 }
 
 @media (max-width: 575.98px) {
+  .manage-products {
+    padding-inline: 0.25rem !important;
+  }
+
   .page-header > .d-flex:last-child {
     justify-content: space-between;
   }

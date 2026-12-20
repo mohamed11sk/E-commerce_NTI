@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { email, FormField, form, required, submit } from '@angular/forms/signals';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toast } from 'ngx-sonner';
 import { Apiauth } from '../../../model/apiauth';
 import { AuthServices } from '../../../services/auth-services';
@@ -15,6 +15,7 @@ import { AuthServices } from '../../../services/auth-services';
 export class Login {
   private readonly auth = inject(AuthServices);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly isSubmitting = signal(false);
 
@@ -46,11 +47,16 @@ export class Login {
 
       this.isSubmitting.set(false);
       toast.success('Logged in successfully.');
-      await this.router.navigateByUrl('/admin');
-      if (this.auth.getpayload().role == 'admin') {
-      } else {
-        await this.router.navigateByUrl('/home');
+
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
+        await this.router.navigateByUrl(returnUrl);
+        return;
       }
+
+      await this.router.navigateByUrl(
+        this.auth.getRole() === 'admin' ? '/admin/dashboard' : '/home',
+      );
     });
   }
 

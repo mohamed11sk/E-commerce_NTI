@@ -15,7 +15,6 @@ import { Signup } from './pages/auth/signup/signup';
 import { Forgetpassword } from './pages/auth/forgetpassword/forgetpassword';
 import { Confirmemail } from './pages/auth/confirmemail/confirmemail';
 import { Resetpassword } from './pages/auth/resetpassword/resetpassword';
-import { authGuard } from './guards/auth.guard';
 import { guestGuard } from './guards/guest.guard';
 import { adminGuard } from './guards/admin.guard';
 
@@ -23,8 +22,6 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayOut,
-    canActivate: [authGuard],
-    canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: Home },
@@ -59,5 +56,5 @@ export const routes: Routes = [
       { path: 'mange-product', component: Manageproduct },
     ],
   },
-  { path: '**', component: Erorr, canActivate: [authGuard] },
+  { path: '**', component: Erorr },
 ];

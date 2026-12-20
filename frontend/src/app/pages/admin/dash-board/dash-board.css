@@ -57,3 +57,37 @@
   color: #1769d2;
   font-weight: 700;
 }
+
+@media (max-width: 575.98px) {
+  .dashboard {
+    padding-inline: 0.25rem !important;
+  }
+
+  .page-header {
+    align-items: stretch !important;
+  }
+
+  .page-header .btn {
+    width: 100%;
+  }
+
+  .dashboard .row > [class*='col-'] {
+    width: 100%;
+  }
+
+  .metric-card .card-body {
+    padding: 1.25rem !important;
+  }
+
+  .metric-value {
+    font-size: 1.75rem;
+  }
+
+  .category-panel {
+    padding-inline: 0.75rem !important;
+  }
+
+  .category-panel table {
+    min-width: 520px;
+  }
+}
