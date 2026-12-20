@@ -1,0 +1,71 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.manage-users {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  color: #172033;
+}
+
+.page-header,
+.users-panel {
+  border-color: #e8edf4 !important;
+  background: #fff;
+}
+
+.page-header {
+  background:
+    radial-gradient(ellipse at top right, rgba(13, 110, 253, 0.08), transparent 42%),
+    #fff;
+}
+
+.user-count {
+  background: #eaf2ff;
+  color: #1769d2;
+  white-space: nowrap;
+}
+
+.search-wrap {
+  width: 250px;
+}
+
+.user-placeholder {
+  height: 54px;
+  display: block;
+  background: #edf2f7;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eaf2ff;
+  color: #1769d2;
+  font-weight: 800;
+}
+
+.role-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.32rem 0.65rem;
+  background: #eef1f5;
+  color: #596579;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.role-badge.admin {
+  background: #eaf2ff;
+  color: #1769d2;
+}
+
+@media (max-width: 575.98px) {
+  .search-wrap {
+    width: 100%;
+  }
+}

@@ -23,6 +23,8 @@ route
   .route("/")
   .get( getallproduct)
   .post(
+    authentication,
+    restictTo("admin"),
     upload("products").single("image"),
     validators(creatproductvalidate),
     creatproduct,
@@ -34,11 +36,13 @@ route
   .route("/:id")
   .get(getoneproduct)
   .patch(
+    authentication,
+    restictTo("admin"),
     upload("products").single("image"),
     validators(editproductvalidate),
     updateproduct,
   )
-  .delete(deletproduct);
-route.route("/:id/softdeletproduct").patch(softdeletproduct);
+  .delete(authentication, restictTo("admin"), deletproduct);
+route.route("/:id/softdeletproduct").patch(authentication, restictTo("admin"), softdeletproduct);
 
 module.exports = route;

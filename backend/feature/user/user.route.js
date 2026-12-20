@@ -1,5 +1,7 @@
 const route = require("express").Router();
 const { upload } = require("../../cocfig/cloudinary");
+const authentication = require("../../midelwareerorr/authmiddelware");
+const restictTo = require("../../midelwareerorr/restictTo");
 const {
   getalluser,
   getdeletedusers,
@@ -9,6 +11,8 @@ const {
   softdeletuser,
   deletuser,
 } = require("./user.controller");
+
+route.use(authentication, restictTo("admin"));
 
 route.get("/", getalluser);
 route.get("/getdeletedusers", getdeletedusers);

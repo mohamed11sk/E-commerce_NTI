@@ -1,1 +1,105 @@
-<p>manage-users works!</p>
+<main class="manage-users container-fluid px-0 py-2 py-md-3">
+  <header class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 rounded-4 p-3 p-md-4 mb-4">
+    <div>
+      <p class="text-primary small fw-semibold text-uppercase mb-1">Admin / Accounts</p>
+      <h1 class="h3 fw-bold text-dark mb-1">User management</h1>
+      <p class="text-secondary mb-0">Review and manage registered accounts.</p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <span class="user-count badge rounded-pill px-3 py-2">
+        {{ users.users.value()?.userLength ?? 0 }} users
+      </span>
+      <button type="button" class="btn btn-outline-primary" (click)="users.users.reload()" [disabled]="users.users.isLoading()">
+        <span class="me-2" aria-hidden="true">↻</span>Refresh
+      </button>
+    </div>
+  </header>
+
+  <section class="users-panel rounded-4 border bg-white p-3 p-md-4 shadow-sm">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+      <div>
+        <h2 class="h5 fw-bold text-dark mb-1">Registered users</h2>
+        <p class="small text-secondary mb-0">Active accounts in the system.</p>
+      </div>
+      <div class="search-wrap">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="Search users"
+          [value]="users.search()"
+          (input)="users.search.set($any($event.target).value)"
+          aria-label="Search users"
+        />
+      </div>
+    </div>
+
+    @if (users.users.error(); as error) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <div>
+          <h3 class="h6 alert-heading mb-1">Unable to load users</h3>
+          <p class="small mb-0">{{ error.message }}</p>
+        </div>
+        <button type="button" class="btn btn-outline-danger" (click)="users.users.reload()">Try again</button>
+      </div>
+    } @else if (users.users.isLoading()) {
+      <div class="placeholder-glow">
+        @for (item of [1, 2, 3]; track item) {
+          <span class="placeholder w-100 rounded-3 user-placeholder mb-2"></span>
+        }
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users.users.value()?.data ?? []; track user._id) {
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    @if (user.image?.url) {
+                      <img class="user-avatar" [src]="user.image?.url" [alt]="user.name" />
+                    } @else {
+                      <span class="user-avatar d-inline-flex align-items-center justify-content-center">
+                        {{ user.name.charAt(0).toUpperCase() }}
+                      </span>
+                    }
+                    <div>
+                      <span class="d-block fw-semibold">{{ user.name }}</span>
+                      <span class="small text-secondary">{{ user.slug || 'registered account' }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="role-badge" [class.admin]="user.role === 'admin'">{{ user.role }}</span>
+                </td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-outline-warning btn-sm me-2" (click)="softDelete(user._id, user.name)">
+                    Disable
+                  </button>
+                  <button type="button" class="btn btn-outline-danger btn-sm" (click)="deleteUser(user._id, user.name)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center text-secondary py-5">
+                  No users found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>

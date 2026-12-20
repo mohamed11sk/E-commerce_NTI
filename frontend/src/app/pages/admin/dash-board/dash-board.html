@@ -1,1 +1,104 @@
-<p>dash-board works!</p>
+<main class="dashboard container-fluid px-0 py-2 py-md-3">
+  <header class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 rounded-4 p-3 p-md-4 mb-4">
+    <div>
+      <p class="text-primary small fw-semibold text-uppercase mb-1">Administration</p>
+      <h1 class="h3 fw-bold text-dark mb-1">Store dashboard</h1>
+      <p class="text-secondary mb-0">Monitor users, products, and category performance.</p>
+    </div>
+    <button type="button" class="btn btn-outline-primary" (click)="refresh()" [disabled]="isLoading">
+      <span class="me-2" aria-hidden="true">↻</span>Refresh
+    </button>
+  </header>
+
+  @if (hasError) {
+    <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+      <span>Unable to load dashboard data.</span>
+      <button type="button" class="btn btn-outline-danger" (click)="refresh()">Try again</button>
+    </div>
+  } @else if (isLoading) {
+    <div class="row g-3 placeholder-glow">
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div class="col-12 col-sm-6 col-xl-3">
+          <span class="placeholder w-100 rounded-4 dashboard-placeholder"></span>
+        </div>
+      }
+    </div>
+  } @else {
+    <section class="row g-3 mb-4">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card card border-0 rounded-4 shadow-sm h-100">
+          <div class="card-body p-4">
+            <span class="metric-label">Users</span>
+            <h2 class="metric-value mb-1">{{ users.users.value()?.userLength ?? 0 }}</h2>
+            <a class="small text-decoration-none" routerLink="/admin/manage-users">Manage users</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card card border-0 rounded-4 shadow-sm h-100">
+          <div class="card-body p-4">
+            <span class="metric-label">Products</span>
+            <h2 class="metric-value mb-1">{{ products.product.value()?.productLength ?? 0 }}</h2>
+            <a class="small text-decoration-none" routerLink="/admin/mange-product">Manage products</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card card border-0 rounded-4 shadow-sm h-100">
+          <div class="card-body p-4">
+            <span class="metric-label">Categories</span>
+            <h2 class="metric-value mb-1">{{ products.product_stats.value()?.data?.length ?? 0 }}</h2>
+            <span class="small text-secondary">Active categories</span>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card card border-0 rounded-4 shadow-sm h-100">
+          <div class="card-body p-4">
+            <span class="metric-label">Loaded now</span>
+            <h2 class="metric-value mb-1">{{ products.product.value()?.result ?? 0 }}</h2>
+            <span class="small text-secondary">Products on this page</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category-panel rounded-4 border bg-white p-3 p-md-4 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h5 fw-bold text-dark mb-1">Category overview</h2>
+          <p class="small text-secondary mb-0">Product distribution and price ranges.</p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Products</th>
+              <th>Minimum</th>
+              <th>Maximum</th>
+              <th>Average</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (stat of products.product_stats.value()?.data ?? []; track stat.category) {
+              <tr>
+                <td><span class="category-badge">{{ stat.category }}</span></td>
+                <td>{{ stat.productcount }}</td>
+                <td>{{ stat.minprice | currency:'EGP':'symbol':'1.0-2' }}</td>
+                <td>{{ stat.maxprice | currency:'EGP':'symbol':'1.0-2' }}</td>
+                <td>{{ stat.avagprice | currency:'EGP':'symbol':'1.0-2' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center text-secondary py-5">No category statistics yet.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</main>

@@ -1,10 +1,13 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { debounced, inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { Apiresponse, ApiresponseAllPRODUCT, ProdutModel } from '../model/apiresponse';
+import {
+  Apiresponse,
+  ApiresponseAllPRODUCT,
+  ApiresponseProductStats,
+  ProdutModel,
+} from '../model/apiresponse';
 import { firstValueFrom } from 'rxjs';
-import { ProdutModelCreat } from '../model/iproduct';
-import { debounce } from '@angular/forms/signals';
 
 @Service()
 export class Productservices {
@@ -34,6 +37,7 @@ export class Productservices {
     const id = this.id();
     return id ? `${this.url}/${encodeURIComponent(id)}` : undefined;
   });
+  product_stats = httpResource<ApiresponseProductStats>(() => `${this.url}/getstates`);
 
   async CreatProduct(product: FormData) {
     const res = await firstValueFrom(this.http.post(this.url, product));

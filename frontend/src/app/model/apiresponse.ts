@@ -12,3 +12,17 @@ export interface ApiresponseAllPRODUCT {
   result: number;
   data: ProdutModel[];
 }
+
+export interface ProductCategoryStat {
+  category: string;
+  productcount: number;
+  minprice: number;
+  maxprice: number;
+  avagprice: number;
+  mostexpensiceproduct?: ProdutModel;
+}
+
+export interface ApiresponseProductStats {
+  sucuss: boolean;
+  data: ProductCategoryStat[];
+}

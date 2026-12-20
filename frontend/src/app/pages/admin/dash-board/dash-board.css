@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  color: #172033;
+}
+
+.page-header,
+.category-panel {
+  border-color: #e8edf4 !important;
+  background: #fff;
+}
+
+.page-header {
+  background:
+    radial-gradient(ellipse at top right, rgba(13, 110, 253, 0.08), transparent 42%),
+    #fff;
+}
+
+.metric-card {
+  border: 1px solid #e8edf4 !important;
+  background:
+    linear-gradient(145deg, #fff, #f8fbff);
+}
+
+.metric-label {
+  color: #68738a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metric-value {
+  margin-top: 0.35rem;
+  color: #1769d2;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.dashboard-placeholder {
+  height: 145px;
+  display: block;
+  background: #edf2f7;
+}
+
+.category-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  background: #eaf2ff;
+  color: #1769d2;
+  font-weight: 700;
+}

@@ -20,7 +20,8 @@ const authentication = async (req, res, next) => {
     const token = authorization.split(" ")[1];
 
     const payload = await jwtVerify(token, process.env.KEYTOKEN);
-    const user = await User.findOne(payload._id);
+    const user = await User.findById(payload.id);
+    if (!user) throw new AppErorr(401, "please login agian ");
     if (user.versionKey !== payload.versionKey)
       throw new AppErorr(401, "please login agian ");
 
