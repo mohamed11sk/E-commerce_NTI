@@ -29,7 +29,7 @@
 }
 
 .search-wrap {
-  width: 250px;
+  width: 260px;
 }
 
 .user-placeholder {
@@ -64,24 +64,13 @@
   color: #1769d2;
 }
 
+.mobile-user-card {
+  border-color: #e8edf4 !important;
+  background: #fafcff;
+}
+
 @media (max-width: 575.98px) {
   .search-wrap {
     width: 100%;
-  }
-
-  .manage-users {
-    padding-inline: 0.25rem !important;
-  }
-
-  .page-header {
-    align-items: stretch !important;
-  }
-
-  .page-header > .d-flex:last-child {
-    justify-content: space-between;
-  }
-
-  .users-panel table {
-    min-width: 620px;
   }
 }

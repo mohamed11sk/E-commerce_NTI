@@ -15,6 +15,21 @@ svg {
   max-width: 100%;
 }
 
+.btn {
+  max-width: 100%;
+}
+
+.pagination {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.modal-footer {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 @media (max-width: 575.98px) {
   .container,
   .container-fluid {
@@ -27,5 +42,9 @@ svg {
 
   h2 {
     font-size: 1.25rem;
+  }
+
+  .modal-footer > .btn {
+    flex: 1 1 auto;
   }
 }

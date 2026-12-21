@@ -1,18 +1,13 @@
+:host {
+  display: block;
+}
+
 .admin-layout {
   min-width: 0;
+  background: #f4f7fb;
 }
 
 .admin-content {
   min-width: 0;
-}
-
-@media (max-width: 767.98px) {
-  .admin-layout {
-    display: block !important;
-  }
-
-  .admin-content {
-    padding-top: 62px !important;
-    padding-bottom: 92px !important;
-  }
+  width: 100%;
 }

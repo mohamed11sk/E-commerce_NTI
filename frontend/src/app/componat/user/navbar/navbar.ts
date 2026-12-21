@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { toast } from 'ngx-sonner';
 import { AuthServices } from '../../../services/auth-services';
@@ -15,9 +15,20 @@ export class Navbar {
   readonly auth = inject(AuthServices);
   private readonly router = inject(Router);
 
+  private readonly navbarNav = viewChild<ElementRef<HTMLElement>>('navbarNav');
+  private readonly navbarToggler = viewChild<ElementRef<HTMLButtonElement>>('navbarToggler');
+
   readonly profileOpen = signal(false);
   readonly profileLoading = signal(false);
   readonly profile = signal<Pick<Apiauth, 'name' | 'email' | 'role'> | null>(null);
+
+  closeNavbar(): void {
+    const navEl = this.navbarNav()?.nativeElement;
+    const togglerEl = this.navbarToggler()?.nativeElement;
+    navEl?.classList.remove('show');
+    togglerEl?.classList.add('collapsed');
+    togglerEl?.setAttribute('aria-expanded', 'false');
+  }
 
   async openProfile(): Promise<void> {
     if (!this.auth.isLoggedIn()) {

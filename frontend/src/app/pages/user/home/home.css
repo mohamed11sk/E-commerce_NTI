@@ -447,6 +447,12 @@
 }
 
 @media (max-width: 575.98px) {
+  .hero-button,
+  .hero-button-secondary,
+  .cta-panel .btn {
+    width: 100%;
+  }
+
   .hero-art {
     min-height: 290px;
   }

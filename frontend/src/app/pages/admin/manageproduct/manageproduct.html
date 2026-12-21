@@ -1,31 +1,31 @@
-<main class="manage-products container-fluid px-0 py-2 py-md-3">
+<main class="manage-products container-fluid px-0 py-1 py-md-2">
   <header
-    class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 rounded-4 p-3 p-md-4 mb-4"
+    class="page-header d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 rounded-4 p-3 p-md-4 mb-4 shadow-sm"
   >
-    <div class="d-flex align-items-center gap-3">
-      <span class="page-icon d-flex align-items-center justify-content-center rounded-3 fw-bold"
+    <div class="d-flex align-items-center gap-3 min-w-0">
+      <span class="page-icon d-flex align-items-center justify-content-center rounded-3 fw-bold flex-shrink-0"
         >P</span
       >
-      <div>
+      <div class="min-w-0">
         <p class="text-primary small fw-semibold text-uppercase mb-1">Admin / Catalog</p>
         <h1 class="h3 fw-bold text-dark mb-1">Product management</h1>
         <p class="text-secondary mb-0">Review and manage products in your store.</p>
       </div>
     </div>
 
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-md-end gap-2">
       <span class="product-count badge rounded-pill px-3 py-2">
         {{ product.product.value()?.data?.length ?? 0 }} products
       </span>
 
       <button
         type="button"
-        class="btn btn-outline-primary"
+        class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-2"
         (click)="product.product.reload()"
         [disabled]="product.product.isLoading()"
       >
-        <span class="refresh-icon me-2" aria-hidden="true">↻</span>
-        Refresh
+        <span class="refresh-icon" aria-hidden="true">↻</span>
+        <span>Refresh</span>
       </button>
     </div>
   </header>
@@ -33,22 +33,22 @@
   <section class="catalog-panel rounded-4 border bg-white p-3 p-md-4 shadow-sm">
     <!-- Catalog Header -->
     <div
-      class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4"
+      class="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 mb-4"
     >
       <div>
         <h2 class="h5 fw-bold text-dark mb-1">Your catalog</h2>
         <p class="small text-secondary mb-0">All products currently available in the store.</p>
       </div>
 
-      <div class="d-flex align-items-center gap-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-sm-end gap-2">
         @if (!product.product.isLoading() && !product.product.error()) {
           <span class="small text-secondary">
             {{ product.product.value()?.result ?? 0 }} items
           </span>
         }
 
-        <button (click)="openAdd()" type="button" class="btn btn-primary flex-shrink-0">
-          <span class="me-2">+</span>
+        <button (click)="openAdd()" type="button" class="btn btn-primary add-product-btn flex-shrink-0">
+          <span class="me-1">+</span>
           Add Product
         </button>
       </div>
@@ -57,7 +57,7 @@
     <!-- Error State -->
     @if (product.product.error(); as error) {
       <div
-        class="alert alert-danger d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-0"
+        class="alert alert-danger d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-0"
         role="alert"
       >
         <div>
@@ -67,7 +67,7 @@
 
         <button
           type="button"
-          class="btn btn-outline-danger flex-shrink-0"
+          class="btn btn-outline-danger btn-sm flex-shrink-0"
           (click)="product.product.reload()"
         >
           Try again
@@ -77,11 +77,11 @@
       <!-- Loading State -->
       <div class="row g-3">
         @for (item of [1, 2]; track item) {
-          <div class="col-12 col-xxl-6">
-            <div class="loading-card card border-0 shadow-sm">
+          <div class="col-12 col-xl-6">
+            <div class="loading-card card border-0 shadow-sm rounded-4 overflow-hidden">
               <div class="row g-0 h-100">
                 <div class="col-md-4 loading-image placeholder-glow">
-                  <span class="placeholder h-100 w-100 rounded-start"></span>
+                  <span class="placeholder h-100 w-100"></span>
                 </div>
 
                 <div class="col-md-8 p-3 placeholder-glow">
@@ -99,7 +99,7 @@
       <!-- Products -->
       <div class="row g-3">
         @for (p of product.product.value()?.data ?? []; track p._id) {
-          <div class="col-12 col-xxl-6">
+          <div class="col-12 col-xl-6">
             <app-admin-card [data]="p"></app-admin-card>
           </div>
         } @empty {

@@ -1,46 +1,88 @@
-<div class="sidebar-wrap min-vh-100 p-3 p-md-4" dir="ltr">
-  <aside class="admin-sidebar d-flex flex-column rounded-4 border bg-white p-3 p-md-4 shadow-sm">
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top admin-navbar" dir="ltr">
+  <div class="container-fluid">
+    <a
+      class="navbar-brand fw-bold"
+      routerLink="/admin/dashboard"
+      (click)="closeMobileMenu()"
+    >
+      Shopfy
+    </a>
 
+    <div class="d-flex align-items-center gap-2 ms-auto navbar-actions">
+      <button
+        type="button"
+        class="btn btn-outline-primary navbar-logout"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+    </div>
 
-
-
-    <nav class="nav nav-pills flex-column gap-2" aria-label="Main Navigation">
-
-      <!-- Dashboard -->
-      <a class="nav-link sidebar-link d-flex align-items-center gap-3 rounded-3" routerLink="dashboard"
-        routerLinkActive="active">
-        <span class="nav-icon d-flex align-items-center justify-content-center rounded-3">01</span>
-        <span>
-          <span class="d-block fw-semibold">Dashboard</span>
-          <span class="link-caption small">Store overview</span>
-        </span>
-      </a>
-
-      <!-- Manage Users -->
-      <a class="nav-link sidebar-link d-flex align-items-center gap-3 rounded-3" routerLink="manage-users"
-        routerLinkActive="active">
-        <span class="nav-icon d-flex align-items-center justify-content-center rounded-3">02</span>
-        <span>
-          <span class="d-block fw-semibold">Manage Users</span>
-          <span class="link-caption small">View user accounts</span>
-        </span>
-      </a>
-
-      <!-- Manage Products -->
-      <a class="nav-link sidebar-link d-flex align-items-center gap-3 rounded-3" routerLink="mange-product"
-        routerLinkActive="active">
-        <span class="nav-icon d-flex align-items-center justify-content-center rounded-3">03</span>
-        <span>
-          <span class="d-block fw-semibold">Manage Products</span>
-          <span class="link-caption small">Add and edit products</span>
-        </span>
-      </a>
-
-    </nav>
-
-    <button type="button" class="btn btn-outline-danger sidebar-logout mt-auto" (click)="logout()">
-      Logout
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="adminNavbarNav"
+      [attr.aria-expanded]="mobileOpen()"
+      aria-label="Toggle navigation"
+      (click)="toggleMobileMenu()"
+    >
+      <span class="navbar-toggler-icon"></span>
     </button>
 
-  </aside>
-</div>
+    <div
+      class="collapse navbar-collapse"
+      [class.show]="mobileOpen()"
+      id="adminNavbarNav"
+    >
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLinkActive="active fw-bold"
+            ariaCurrentWhenActive="page"
+            routerLink="dashboard"
+            (click)="closeMobileMenu()"
+          >
+            Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLinkActive="active fw-bold"
+            ariaCurrentWhenActive="page"
+            routerLink="manage-users"
+            (click)="closeMobileMenu()"
+          >
+            Manage Users
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLinkActive="active fw-bold"
+            ariaCurrentWhenActive="page"
+            routerLink="mange-product"
+            (click)="closeMobileMenu()"
+          >
+            Manage Products
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLinkActive="active fw-bold"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLink="/home"
+            (click)="closeMobileMenu()"
+          >
+            Home
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

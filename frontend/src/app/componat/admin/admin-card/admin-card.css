@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.admin-product-card {
+  border-color: #e8edf4 !important;
+}
+
+.admin-card-media {
+  min-height: 190px;
+  max-height: 240px;
+  background: #f1f5f9;
+}
+
+.admin-card-img {
+  display: block;
+}
+
+.admin-card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .admin-card-media {
+    min-height: 100%;
+    max-height: none;
+  }
+}

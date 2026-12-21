@@ -2,169 +2,64 @@
   display: block;
 }
 
-.sidebar-wrap {
-  background:
-    radial-gradient(ellipse at top right, rgba(13, 110, 253, 0.08), transparent 38%),
-    #f4f7fb;
+.admin-navbar {
+  min-height: 64px;
+  border-bottom: 1px solid #e8edf4;
+  z-index: 1030;
 }
 
-.admin-sidebar {
-  width: min(100%, 320px);
-  min-height: calc(100vh - 3rem);
-  border-color: #e8edf4 !important;
+.navbar-actions {
+  order: 2;
 }
 
-.brand-mark {
-  width: 46px;
-  height: 46px;
-  background: linear-gradient(145deg, #0d6efd, #635bff);
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.2);
+.navbar-toggler {
+  order: 3;
+  margin-inline-start: 0.5rem;
 }
 
-.brand-caption,
-.section-label,
-.link-caption,
-.profile-caption {
-  color: #8792a2;
-}
-
-.section-label {
-  letter-spacing: 0.04em;
-}
-
-.sidebar-link {
-  min-height: 66px;
-  padding: 0.65rem;
-  color: #49566a;
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-
-.sidebar-link:hover {
-  background-color: #f3f6fb;
-  color: #0d6efd;
-  transform: translateX(-2px);
-}
-
-.sidebar-link.active {
-  background: linear-gradient(110deg, #0d6efd, #477fff);
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.18);
-}
-
-.sidebar-link.active .link-caption {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.nav-icon {
-  flex: 0 0 40px;
-  width: 40px;
+.navbar-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 40px;
-  background: #edf3fc;
-  color: #3978d6;
-  font-size: 0.75rem;
-  font-weight: 700;
+  padding: 0 1rem;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.sidebar-link.active .nav-icon {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-}
+@media (max-width: 991.98px) {
+  .navbar-actions {
+    margin-inline-start: auto !important;
+  }
 
-.help-card {
-  background: #f4f7fc;
-  color: #34445c;
-}
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 0.75rem 1rem 1rem;
+    border-bottom: 1px solid #e8edf4;
+    background: #fff;
+    box-shadow: 0 0.75rem 1.25rem rgba(23, 32, 51, 0.08);
+  }
 
-.help-card p {
-  color: #7a8798;
-}
-
-.profile-mark {
-  width: 38px;
-  height: 38px;
-  background: #e7efff;
-  color: #2563c7;
-  font-weight: 700;
-}
-
-.sidebar-logout {
-  width: 100%;
+  .navbar-nav {
+    gap: 0.25rem;
+  }
 }
 
 @media (max-width: 575.98px) {
-  .admin-sidebar {
-    min-height: calc(100vh - 2rem);
-  }
-}
-
-@media (max-width: 767.98px) {
-  .sidebar-wrap {
-    position: fixed;
-    z-index: 1020;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    min-height: 0 !important;
-    padding: 0 !important;
-    background: transparent;
-  }
-
-  .admin-sidebar {
-    width: 100%;
-    min-height: 68px;
-    padding: 0.35rem 0.5rem !important;
-    border: 0;
-    border-top: 1px solid #e8edf4;
-    border-radius: 0 !important;
-    box-shadow: 0 -0.5rem 1.25rem rgba(23, 32, 51, 0.1);
-  }
-
-  .admin-sidebar .nav {
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-around;
-    gap: 0.25rem !important;
-  }
-
-  .sidebar-link {
+  .admin-navbar {
     min-height: 58px;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.15rem !important;
-    padding: 0.35rem 0.15rem;
-    text-align: center;
   }
 
-  .sidebar-link > span:last-child {
-    min-width: 0;
+  .navbar-brand {
+    max-width: 110px;
   }
 
-  .sidebar-link .link-caption,
-  .sidebar-link .d-block.fw-semibold {
-    display: block;
-    max-width: 78px;
-    overflow: hidden;
-    font-size: 0.68rem;
-    line-height: 1.05;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .nav-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .sidebar-logout {
-    position: fixed;
-    z-index: 1030;
-    top: 0.65rem;
-    right: 0.75rem;
-    width: auto;
+  .navbar-logout {
+    height: 38px;
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
   }
 }

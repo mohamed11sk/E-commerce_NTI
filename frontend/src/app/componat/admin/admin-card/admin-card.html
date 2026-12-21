@@ -1,12 +1,12 @@
 @if (data(); as item) {
-  <div class="card mb-3" style="max-width: 540px">
-    <div class="row g-0">
-      <div class="col-md-4">
+  <article class="admin-product-card card h-100 border rounded-4 shadow-sm overflow-hidden">
+    <div class="row g-0 h-100">
+      <div class="col-md-4 admin-card-media">
         @if (item.image?.url) {
-          <img [src]="item.image.url" class="img-fluid rounded-start" alt="{{ item.name }}" />
+          <img [src]="item.image.url" class="admin-card-img w-100 h-100 object-fit-cover" [alt]="item.name" />
         } @else {
           <div
-            class="h-100 d-flex align-items-center justify-content-center bg-body-secondary text-secondary rounded-start"
+            class="w-100 h-100 d-flex align-items-center justify-content-center bg-body-secondary text-secondary"
             role="img"
             aria-label="No image available"
           >
@@ -15,21 +15,28 @@
         }
       </div>
 
-      <div class="col-md-8">
-        <div class="card-body">
-          <h5 class="card-title">{{ item.name }}</h5>
+      <div class="col-md-8 d-flex flex-column">
+        <div class="card-body d-flex flex-column h-100 p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h5 class="card-title fw-bold mb-0">{{ item.name }}</h5>
+            @if (item.category) {
+              <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis flex-shrink-0">
+                {{ item.category }}
+              </span>
+            }
+          </div>
 
-          <p class="card-text">
+          <p class="card-text text-secondary small admin-card-desc mb-3">
             {{ item.describtion }}
           </p>
 
-          <button type="button" class="btn btn-primary me-2">See more</button>
-
-          <button type="button" (click)="openEdit(item._id)" class="btn btn-secondary me-2">Edit</button>
-
-          <button type="button" (click)="openDelete(item._id)" class="btn btn-danger">Delete</button>
+          <div class="d-flex flex-wrap gap-2 mt-auto pt-2 border-top">
+            <button type="button" class="btn btn-primary btn-sm flex-grow-1 flex-sm-grow-0">See more</button>
+            <button type="button" (click)="openEdit(item._id)" class="btn btn-outline-secondary btn-sm flex-grow-1 flex-sm-grow-0">Edit</button>
+            <button type="button" (click)="openDelete(item._id)" class="btn btn-outline-danger btn-sm flex-grow-1 flex-sm-grow-0">Delete</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </article>
 }

@@ -44,12 +44,11 @@
 }
 
 .loading-card {
-  min-height: 210px;
-  overflow: hidden;
+  min-height: 200px;
 }
 
 .loading-image {
-  min-height: 210px;
+  min-height: 200px;
 }
 
 .empty-state {
@@ -66,15 +65,11 @@
 }
 
 @media (max-width: 575.98px) {
-  .manage-products {
-    padding-inline: 0.25rem !important;
-  }
-
-  .page-header > .d-flex:last-child {
-    justify-content: space-between;
-  }
-
   .loading-image {
-    min-height: 150px;
+    min-height: 160px;
+  }
+
+  .add-product-btn {
+    width: 100%;
   }
 }

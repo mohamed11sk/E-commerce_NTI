@@ -82,6 +82,7 @@
   }
 
   .profile-menu {
-    right: -70px;
+    right: 0;
+    max-width: calc(100vw - 1.5rem);
   }
 }
